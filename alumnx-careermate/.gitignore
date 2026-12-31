@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+!.env.example
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.log
+uploads/
+secrets/
+*.pem
+*.key
+# Node
+node_modules/
+dist/
+# Editors
+.vscode/
+.idea/

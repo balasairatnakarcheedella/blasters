@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+python-multipart
+pypdf
+python-docx
+PyJWT>=2.10,<3
+psycopg[binary]>=3.2,<4

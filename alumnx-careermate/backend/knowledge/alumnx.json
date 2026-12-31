@@ -1,0 +1,53 @@
+{
+  "documents": [
+    {
+      "title": "About Alumnx AI Labs and its founder",
+      "content": "Alumnx AI Labs is a Hyderabad-based AI training company founded in 2024 by Vijender Pochampally. The official About page says he has a B.Tech from IIT Guwahati, an MBA from Symbiosis Institute of Business Management, Pune, and more than 20 years of technology and leadership experience. It describes the company as helping engineers and senior leaders build and evaluate practical AI solutions.",
+      "keywords": ["Alumnx", "company", "founder", "founding", "Vijender Pochampally", "Vijender P", "Hyderabad", "IIT Guwahati", "Symbiosis"],
+      "source_url": "https://alumnx.com/about-us",
+      "verified_at": "2026-12-31"
+    },
+    {
+      "title": "AI FDE Accelerator dates, eligibility, schedule, and pricing",
+      "content": "The official AI FDE Accelerator page describes a live six-week program for FDEs and AI engineers with 1 to 8 years of experience. The listed cohort runs from 18 January through 26 February 2027. Weekday live sessions are Monday to Friday, 9 to 10 PM IST, with Saturday sessions from 11 AM to 4 PM IST. The listed standard plan is INR 20,060 including GST; the plan with placement support is INR 25,000 including GST.",
+      "keywords": ["AI FDE Accelerator", "FDE", "cohort", "dates", "duration", "eligibility", "schedule", "time", "price", "pricing", "fee", "fees", "cost", "placement support"],
+      "source_url": "https://alumnx.com/programs/ai-fde-accelerator",
+      "verified_at": "2026-12-31"
+    },
+    {
+      "title": "AI FDE Accelerator curriculum and capstone",
+      "content": "The official AI FDE Accelerator curriculum covers generative AI and LLM foundations, AI agents, production agentic applications, retrieval-augmented generation, enterprise knowledge systems, and Model Context Protocol (MCP). Its capstone is the AI Orchard Agent, described as planning an orchard survey, detecting ripe fruit with computer vision, and producing a harvest report.",
+      "keywords": ["AI FDE Accelerator", "curriculum", "course", "topics", "AI agents", "RAG", "retrieval augmented generation", "MCP", "Model Context Protocol", "AI Orchard Agent", "capstone", "project"],
+      "source_url": "https://alumnx.com/programs/ai-fde-accelerator",
+      "verified_at": "2026-12-31"
+    },
+    {
+      "title": "Other Alumnx AI programs and mentorship",
+      "content": "The official programs page lists AI for Senior Professionals, Personalised AI Mentorship, corporate AI training, a Forward Deployed Engineer course, and AI courses for working engineers in Hyderabad and Bengaluru. Personalised AI Mentorship is described as application-only and limited to five senior leaders per cohort, with one-to-one mentorship and an organisation-specific AI implementation roadmap. Contact the programs team at support@alumnx.com for guidance choosing a program.",
+      "keywords": ["programs", "courses", "senior professionals", "senior leaders", "mentorship", "personalised", "personalized", "corporate training", "Hyderabad", "Bengaluru", "Bangalore", "contact", "email"],
+      "source_url": "https://alumnx.com/programs",
+      "verified_at": "2026-12-31"
+    },
+    {
+      "title": "Graduate outcomes published for the AI FDE Accelerator",
+      "content": "The official AI FDE Accelerator page publishes graduate stories with roles including Artificial Intelligence Engineer at DataBeat, SDE at EPAM, GenAI Architect, Full Stack AI Engineer at Tradl, AI Engineer at Pi-Labs, and Python Developer at GlobalData. These are examples reported on the program page, not a guarantee of placement or career outcomes.",
+      "keywords": ["success stories", "graduate outcomes", "alumni", "placements", "jobs", "roles", "DataBeat", "EPAM", "Tradl", "Pi-Labs", "GlobalData", "GenAI Architect"],
+      "source_url": "https://alumnx.com/programs/ai-fde-accelerator",
+      "verified_at": "2026-12-31"
+    },
+    {
+      "title": "AgriGPT and Alumnx AI products",
+      "content": "The Alumnx homepage describes AgriGPT as a domain-specific AI assistant for the Indian agricultural ecosystem, covering crop advisory, market-price intelligence, soil and weather analysis, with regional-language support.",
+      "keywords": ["AgriGPT", "products", "agriculture", "crop advisory", "market prices", "soil", "weather", "regional languages"],
+      "source_url": "https://alumnx.com/",
+      "verified_at": "2026-12-31"
+    },
+    {
+      "title": "Alumnx community projects and workshops",
+      "content": "The official Alumnx Projects page describes a public directory of projects built by engineers and learners in its community. The Events page describes weekly hands-on AI workshops in Hyderabad and online, with listings for upcoming workshops and recaps of past sessions.",
+      "keywords": ["projects", "community", "builders", "workshops", "events", "Hyderabad", "online", "hands-on"],
+      "source_url": "https://alumnx.com/alumnx-projects",
+      "verified_at": "2026-12-31"
+    }
+  ]
+}
