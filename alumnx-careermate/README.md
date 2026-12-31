@@ -33,7 +33,9 @@ npm run dev
 ```
 
 Open the Vite URL shown in the terminal (normally http://localhost:5173).
-Vite proxies `/api` requests to the local backend on port `8000`.
+Set `VITE_API_BASE_URL` in `frontend/.env` to the backend origin (for example, `http://127.0.0.1:8000`). The frontend appends `/api/...` to that value. Restart Vite after changing the file. If the variable is empty, Vite proxies `/api` requests to the local backend on port `8000`.
+
+For Vercel, configure `VITE_API_BASE_URL` in the project's environment variables if the backend is hosted separately. For Docker Compose, leave it unset so the browser uses the same-origin `/api` path, which Nginx proxies to the backend container.
 
 ## Run with Docker Compose
 
