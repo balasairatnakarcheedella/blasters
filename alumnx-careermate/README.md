@@ -52,7 +52,7 @@ The Knowledge Base chatbot includes conversation context, persistent chat histor
 
 Alumnx Jobs MCP search is available through the search-only tools `search_jobs_by_keyword` and `search_jobs_by_resume` when `ALUMNX_MCP_URL` is configured. Job listings are ranked and displayed only from MCP results. Application and job-posting tools are blocked by the backend integration.
 
-The admin analytics dashboard reports conversations, users, common questions, human feedback, AI-evaluated sentiment, token usage, API cost estimates, and conversation-level usage.
+The admin analytics dashboard reports conversations, users, common questions, human feedback, AI-evaluated sentiment, token usage by AI operation, and estimated API costs. Its overview is all-time; it does not imply date-filtered or time-series data that the API does not provide.
 
 The dashboard also shows total tokens and token usage per AI operation. Gemini token counts use API `usageMetadata` when available; otherwise approximate counts are labeled estimated. Knowledge Base-only replies consume no Gemini tokens. Gemini costs are estimates based on configurable per-million-token rates and are explicitly labeled as estimated.
 

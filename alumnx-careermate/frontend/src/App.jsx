@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Bot, MessageCircle, FileUser, ChartNoAxesCombined, Send, Paperclip, CircleHelp, Plus, Upload, CheckCircle2, Briefcase, Search, ThumbsUp, ThumbsDown, ExternalLink, House, Clock3, Settings as SettingsIcon, LogIn, ShieldCheck, ArrowUpRight, Sparkles } from "lucide-react";
 import { analyzeResume, checkHealth, clearAuth, getAnalytics, getConversations, getStoredAuth, loginAccount, registerAccount, searchJobs, searchJobsByResume, sendChatMessage, storeAuth, submitFeedback } from "./services/api";
+import AnalyticsDashboard from "./AnalyticsDashboard";
 
 function renderMessageText(text) {
   return text.split(/(https:\/\/alumnx\.com\/[^\s]+)/g).map((part, index) => (
@@ -32,6 +33,8 @@ export default function App() {
   const [jobBusy, setJobBusy] = useState(false);
   const [jobError, setJobError] = useState("");
   const [analytics, setAnalytics] = useState(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [analyticsError, setAnalyticsError] = useState("");
   const [feedbackSent, setFeedbackSent] = useState(false);
   const [historyQuery, setHistoryQuery] = useState("");
   const [authMode, setAuthMode] = useState("login");
@@ -162,9 +165,21 @@ export default function App() {
     }
   }
 
-  function openAnalytics() {
+  async function openAnalytics() {
     setPage("Analytics");
-    getAnalytics().then(setAnalytics).catch(() => setAnalytics(null));
+    setAnalyticsLoading(true);
+    setAnalyticsError("");
+    try {
+      setAnalytics(await getAnalytics());
+    } catch (error) {
+      if (error.status === 401) {
+        signOut();
+      } else {
+        setAnalyticsError(error.message);
+      }
+    } finally {
+      setAnalyticsLoading(false);
+    }
   }
 
   async function sendFeedback(rating) {
@@ -427,47 +442,12 @@ export default function App() {
             </div>
           </section>
         ) : (
-          <section className="analytics-workspace">
-            {!analytics ? <div className="resume-upload-card"><h2>Loading analytics…</h2></div> : (
-              <>
-                <div className="metric-grid">
-                  <article><span>Conversations</span><strong>{analytics.total_conversations}</strong></article>
-                  <article><span>Users</span><strong>{analytics.total_users}</strong></article>
-                  <article><span>Satisfaction</span><strong>{analytics.human_feedback.satisfaction}%</strong></article>
-                  <article><span>Input tokens</span><strong>{analytics.tokens.input}</strong></article>
-                  <article><span>Output tokens</span><strong>{analytics.tokens.output}</strong></article>
-                  <article><span>Total tokens</span><strong>{analytics.tokens.total}</strong></article>
-                  <article><span>Estimated API cost</span><strong>${analytics.tokens.estimated_cost_usd}</strong><small>Estimated cost</small></article>
-                </div>
-                <div className="analytics-charts">
-                  <article className="chart-card">
-                    <div className="chart-heading"><div><span className="eyebrow">USAGE OVERVIEW</span><h3>Token consumption</h3></div><span className="chart-period">All time</span></div>
-                    <div className="token-total"><strong>{analytics.tokens.total.toLocaleString()}</strong><span>total tokens</span></div>
-                    <div className="token-bars">
-                      <div><span>Input tokens</span><strong>{analytics.tokens.input.toLocaleString()}</strong><div className="bar-track"><i className="input-bar" style={{ width: `${analytics.tokens.total ? Math.max(analytics.tokens.input / analytics.tokens.total * 100, 2) : 0}%` }} /></div></div>
-                      <div><span>Output tokens</span><strong>{analytics.tokens.output.toLocaleString()}</strong><div className="bar-track"><i className="output-bar" style={{ width: `${analytics.tokens.total ? Math.max(analytics.tokens.output / analytics.tokens.total * 100, 2) : 0}%` }} /></div></div>
-                    </div>
-                    <div className="chart-legend"><span><i className="legend-input"></i>Input</span><span><i className="legend-output"></i>Output</span><small>Estimated Gemini cost: ${analytics.tokens.estimated_cost_usd}</small></div>
-                  </article>
-                  <article className="chart-card sentiment-card">
-                    <div className="chart-heading"><div><span className="eyebrow">FEEDBACK SIGNALS</span><h3>Sentiment snapshot</h3></div><span className="chart-icon"><ChartNoAxesCombined size={17}/></span></div>
-                    <p className="chart-note">Human feedback and AI sentiment are reported separately.</p>
-                    <div className="sentiment-row"><span><i className="sentiment-happy"></i>Happy</span><strong>{analytics.human_feedback.happy} <small>human</small></strong><strong>{analytics.ai_evaluated_sentiment.happy} <small>AI</small></strong></div>
-                    <div className="sentiment-row"><span><i className="sentiment-neutral"></i>Neutral</span><strong>{analytics.human_feedback.neutral} <small>human</small></strong><strong>{analytics.ai_evaluated_sentiment.neutral} <small>AI</small></strong></div>
-                    <div className="sentiment-row"><span><i className="sentiment-unhappy"></i>Unhappy</span><strong>{analytics.human_feedback.unhappy} <small>human</small></strong><strong>{analytics.ai_evaluated_sentiment.unhappy} <small>AI</small></strong></div>
-                  </article>
-                </div>
-                <div className="analytics-grid">
-                  <article><h3>Most common questions</h3><ol>{analytics.most_common_questions.map((item) => <li key={item.question}><span>{item.question}</span><strong>{item.count}</strong></li>)}</ol></article>
-                  <article><h3>Human feedback</h3><p>Submitted by users</p><div className="feedback-counts"><span>Happy {analytics.human_feedback.happy}</span><span>Neutral {analytics.human_feedback.neutral}</span><span>Unhappy {analytics.human_feedback.unhappy}</span></div></article>
-                  <article><h3>AI-evaluated sentiment</h3><p>Generated from comment language</p><div className="feedback-counts ai"><span>Happy {analytics.ai_evaluated_sentiment.happy}</span><span>Neutral {analytics.ai_evaluated_sentiment.neutral}</span><span>Unhappy {analytics.ai_evaluated_sentiment.unhappy}</span></div></article>
-                  <article><h3>Human feedback details</h3>{analytics.human_feedback.items.length ? <ul>{analytics.human_feedback.items.map((item, index) => <li key={index}><strong>{item.rating}</strong>: {item.human_comment || "No comment"} <small>AI: {item.ai_sentiment}</small></li>)}</ul> : <p>No feedback submitted yet.</p>}</article>
-                  <article className="wide"><h3>Conversation-level token usage</h3><div className="usage-table"><div><strong>Conversation</strong><strong>Input</strong><strong>Output</strong><strong>Cost</strong></div>{analytics.conversation_usage.map((row) => <div key={row.conversation_id}><span>{row.conversation_id.slice(0, 8)}</span><span>{row.input_tokens}</span><span>{row.output_tokens}</span><span>${row.estimated_cost_usd}</span></div>)}</div></article>
-                  <article className="wide"><h3>Token usage per AI operation</h3><div className="usage-table operation-table"><div><strong>Operation</strong><strong>Input</strong><strong>Output</strong><strong>Usage / cost</strong></div>{analytics.operation_usage.length ? analytics.operation_usage.map((row, index) => <div key={`${row.operation_name}-${index}`}><span>{row.operation_name}{row.conversation_id ? ` · ${row.conversation_id.slice(0, 8)}` : ""}</span><span>{row.input_tokens}</span><span>{row.output_tokens}</span><span>{row.usage_source} / {row.cost_status}</span></div>) : <div><span>No AI operations recorded</span><span>0</span><span>0</span><span>Not applicable</span></div>}</div></article>
-                </div>
-              </>
-            )}
-          </section>
+          <AnalyticsDashboard
+            analytics={analytics}
+            loading={analyticsLoading}
+            error={analyticsError}
+            onRetry={openAnalytics}
+          />
         )}
       </main>
     </div>
